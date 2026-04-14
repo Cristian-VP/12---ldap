@@ -1,0 +1,24 @@
+services:
+  ldap-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.ldap-web
+    container_name: ldap-web
+    privileged: true
+    networks:
+      ldapnet:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "2222:22"     # SSH
+      - "3890:389"    # LDAP
+      - "8080:80"     # HTTP
+    volumes:
+      - ./evidencias:/evidencias
+
+networks:
+  ldapnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+

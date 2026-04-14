@@ -1,0 +1,22 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      openssh-server \
+      apache2 \
+      tcpdump \
+      ufw \
+      nano vim less iproute2 ca-certificates curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# Configuración mínima de SSH
+RUN mkdir -p /var/run/sshd && \
+    echo 'root:root' | chpasswd && \
+    sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+
+EXPOSE 22 80 389
+
+CMD ["/usr/sbin/sshd","-D"]
+
